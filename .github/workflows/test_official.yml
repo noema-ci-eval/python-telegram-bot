@@ -1,15 +1,5 @@
 name: Bot API Tests
-on:
-  pull_request:
-    paths:
-      - src/telegram/**
-      - tests/**
-  push:
-    branches:
-      - master
-  schedule:
-    # Run monday and friday morning at 03:07 - odd time to spread load on GitHub Actions
-    - cron: '7 3 * * 1,5'
+on: push
 
 permissions: {}
 
@@ -20,7 +10,7 @@ jobs:
     strategy:
       matrix:
         python-version: [3.11]
-        os: [ubuntu-latest]
+        os: [ubuntu-24.04]
       fail-fast: False
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
